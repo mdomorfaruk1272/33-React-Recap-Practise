@@ -1,15 +1,15 @@
-## 33-8 event handler state update and pass state Recap
+## 33-10 Render multiple component from an array recap
 
-### we can add event listener on react by using inline event. the event name defferent from html default.In React it will be camelCase. And it is a dynamic
+### we can use map() for create multiple component by according array item.
 
-#### ==> function MovieCounter(){
-####      const [count, setCount] = useState(5);
+#### ==> function App(){
+####      const nayoks = [{name: 'Jasim', age: 56}, {name: 'Deepjol', age: 61}, {name: 'BappaRaz', age: 15}, {name: 'Omor Sani', age: 35}];
   
-####      const handleClick = () => setCount(count + 1);
 ####      return (
 ####        <div>
-####          <button onClick={handleClick}>Add Movie</button>
-####          <h3>Number of movies: {count}</h3>
+####            {
+####                 nayoks.map(nk => <Nayok name={nk.name} age={nk.age}></Nayok>)
+####            }
 ####        </div>
 ####      )
 ####    }

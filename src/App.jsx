@@ -4,16 +4,15 @@ import './App.css'
 import { useState } from 'react'
 
 function App() {
-  const nayoks = ['Jasim', 'Deepjol', 'BappaRaz']
+  const nayoks = [{name: 'Jasim', age: 56}, {name: 'Deepjol', age: 61}, {name: 'BappaRaz', age: 15}, {name: 'Omor Sani', age: 35}];
 
   return (
     <>
       <div>
         <MovieCounter></MovieCounter>
-        <Nayok name={nayoks[1]} age="45"></Nayok>
-        <Nayok name="Sakib Khan"></Nayok>
-        <Nayok name={nayoks[0]}></Nayok>
-        <Nayok></Nayok>
+        {
+          nayoks.map(nk => <Nayok name={nk.name} age={nk.age}></Nayok>)
+        }
         <a href="https://vite.dev" target="_blank">
           <img src={viteLogo} className="logo" alt="Vite logo" />
         </a>
