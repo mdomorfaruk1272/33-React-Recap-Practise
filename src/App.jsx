@@ -1,17 +1,27 @@
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 function App() {
-  const nayoks = [{name: 'Jasim', age: 56}, {name: 'Deepjol', age: 61}, {name: 'BappaRaz', age: 15}, {name: 'Omor Sani', age: 35}];
+  const [nayoks, setNayoks] = useState([]);
+
+  useEffect(()=>{
+    fetch('https://jsonplaceholder.typicode.com/users')
+    .then(res => res.json())
+    .then(data => {
+      setNayoks(data)
+    });
+  }, []);
+
+  // const nayoks = [{name: 'Jasim', age: 56}, {name: 'Deepjol', age: 61}, {name: 'BappaRaz', age: 15}, {name: 'Omor Sani', age: 35}];
 
   return (
     <>
       <div>
         <MovieCounter></MovieCounter>
         {
-          nayoks.map(nk => <Nayok name={nk.name} age={nk.age}></Nayok>)
+          nayoks.map(nk => <Nayok key={nk.id} name={nk.name} age={nk.age}></Nayok>)
         }
         <a href="https://vite.dev" target="_blank">
           <img src={viteLogo} className="logo" alt="Vite logo" />
