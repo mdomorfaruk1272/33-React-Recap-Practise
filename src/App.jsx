@@ -4,13 +4,15 @@ import './App.css'
 import React from 'react'
 
 function App() {
+  const nayoks = ['Jasim', 'Deepjol', 'BappaRaz']
 
   return (
     <>
       <div>
-      <Nayok></Nayok>
-      <Nayok></Nayok>
-      <Nayok></Nayok>
+        <Nayok name={nayoks[1]} age="45"></Nayok>
+        <Nayok name="Sakib Khan"></Nayok>
+        <Nayok name={nayoks[0]}></Nayok>
+        <Nayok></Nayok>
         <a href="https://vite.dev" target="_blank">
           <img src={viteLogo} className="logo" alt="Vite logo" />
         </a>
@@ -22,7 +24,8 @@ function App() {
   )
 }
 
-function Nayok(){
+function Nayok(props){
+  console.log(props )
   const nayokStyle = {
     border: '2px solid purple',
     margin: '20px',
@@ -30,8 +33,8 @@ function Nayok(){
   }
   return (
     <div style={nayokStyle}>
-      <h1>Ami khol Nayok</h1>
-      <h3>I have done 5 movies</h3>
+      <h1>Ami Nayok - {props.name}</h1>
+      <h3>I have done 5 movies in {props.age || 30} years</h3>
     </div>
   )
 }

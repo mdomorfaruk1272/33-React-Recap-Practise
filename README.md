@@ -1,16 +1,13 @@
-# React + Vite
+## 33-6 Pass data through Props in React
+### we can send data from Component Call to Component function by using custom attribute. the attribute name can't be same as HTML default attribute name.
+#### Like: <Person src="kjk"> // not getting the data
+#### Like: <Person name="Md. Omor Faruk"> // we will get the data
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### we can received the attribute by using (props) parameter of component Function. props is a object . The attribute name receive as props key And the attribute value as props key value
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+#### function Person(props){
+####    console.log(props);
+####    return(
+####        <h3>{props.name}</h3>
+####        )
+####    }
