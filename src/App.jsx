@@ -1,7 +1,7 @@
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
-import React from 'react'
+import { useState } from 'react'
 
 function App() {
   const nayoks = ['Jasim', 'Deepjol', 'BappaRaz']
@@ -9,6 +9,7 @@ function App() {
   return (
     <>
       <div>
+        <MovieCounter></MovieCounter>
         <Nayok name={nayoks[1]} age="45"></Nayok>
         <Nayok name="Sakib Khan"></Nayok>
         <Nayok name={nayoks[0]}></Nayok>
@@ -24,8 +25,20 @@ function App() {
   )
 }
 
+function MovieCounter(){
+  const [count, setCount] = useState(0);
+  
+  console.log(count, setCount);
+  return (
+    <div>
+      <button>Add Movie</button>
+      <h3>Number of movies: {}</h3>
+    </div>
+  )
+}
+
 function Nayok(props){
-  console.log(props )
+  // console.log(props )
   const nayokStyle = {
     border: '2px solid purple',
     margin: '20px',
