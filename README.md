@@ -1,9 +1,15 @@
-## 33-7 33-7 How to write and destructure usestate
+## 33-8 event handler state update and pass state Recap
 
-### if any component state will be change then there we need to call or call useState() hook 
-### This hook 1st param is initial/default state or initial/default data 
-### This hook return an array. 1st item is the data. And 2nd item is a function that will change/update the current data on state
+### we can add event listener on react by using inline event. the event name defferent from html default.In React it will be camelCase. And it is a dynamic
 
-### We need to import useState() from react
-#### ==> import {useState} from 'react';
-#### ==> const [count, setCount] = useState(0);
+#### ==> function MovieCounter(){
+####      const [count, setCount] = useState(5);
+  
+####      const handleClick = () => setCount(count + 1);
+####      return (
+####        <div>
+####          <button onClick={handleClick}>Add Movie</button>
+####          <h3>Number of movies: {count}</h3>
+####        </div>
+####      )
+####    }
